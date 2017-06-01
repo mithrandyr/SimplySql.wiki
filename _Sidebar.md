@@ -1,6 +1,6 @@
 Introduction
 ------------
-* [[SimplySql Overview|Home]]
+* [[SimplySql Overview|SimplySql Documentation]]
 
 Command Reference
 -----------------
