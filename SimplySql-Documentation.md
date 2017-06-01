@@ -8,6 +8,7 @@ The basic pattern is to connect to a database, invoke one or more sql statements
 
 ## Overview
 + Get-SqlProviderHelp
+
     This cmdlet provides information about each of the implemented providers.  Specifically, it providers details on the dynamic parameters that the provider adds to Open-SqlConnection.
 + Open/Close/Show/Test -SqlConnection
         These cmdlets (Open/Close) enable you to connect to databases in
