@@ -7,7 +7,7 @@ SimplySql is a module that provides an intuitive set of cmdlets for talking to d
 The basic pattern is to connect to a database, invoke one or more sql statements and then close your database connection. This module provides cmdlets that map to this basic pattern.
 
 ## Overview
-* Get-SqlProviderHelp
+* [[Get-SqlProviderHelp|GetSqlProviderHelp]]
   * This cmdlet provides information about each of the implemented providers.  Specifically, it providers details on the dynamic parameters that the provider adds to Open-SqlConnection.
 
 * Open/Close/Show/Test -SqlConnection
