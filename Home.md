@@ -1,6 +1,5 @@
-## Tagline
 SimplySql - Talking to relational databases the PowerShell way.  
-Simple commands... Powerful opportunities.  
+**Simple commands... Powerful opportunities.**  
 
 Supporting MSSQL, Oracle, MySql, SQLite, PostGreSql.
 
@@ -46,22 +45,3 @@ You can also extend SimplySql by adding your own providers: [[Provider Customiza
   * These cmdlets provide a simple way to wrap Invoke-Sql* (except for SqlBulkCopy) into a transaction and then either commit or rollback.
   
   * Complete-SqlTransaction maps to COMMIT and Undo-SqlTransaction maps to ROLLBACK.
-## Basic Example
-```powershell
-Open-SQLiteConnection
-Invoke-SqlUpdate -Query "CREATE TABLE test (path text, size real, created datetime)" | Out-Null
-
-$InsertQuery = "INSERT INTO test (path, size, created) VALUES (@path, @size, @created)"
-
-[int]$recordsInserted = 0
-Get-ChildItem -Recurse |
-    ForEach-Object {
-        $recordsInserted += Invoke-SqlUpdate -Query $InsertQuery -Parameters @{path = $_.FullName; size = $_.Length; created = $_.CreationTime}
-    }
-
-Write-Host "Insert $recordsInserted"
-
-Invoke-SqlQuery -Query "SELECT * FROM test WHERE size > @size or created < @dt" -Parameters @{size = 100kb; dt = (Get-Date).AddYears(-2)} -Stream
-
-Close-SqlConnection
-```
