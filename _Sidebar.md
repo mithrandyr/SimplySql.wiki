@@ -1,6 +1,7 @@
 Introduction
 ------------
-* [[SimplySql Overview|SimplySql Documentation]]
+* [[SimplySql Overview|Home]]
+* [[Provider Customization|Provider-Customization]]
 
 Command Reference
 -----------------
