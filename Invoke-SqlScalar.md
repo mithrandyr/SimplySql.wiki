@@ -13,7 +13,6 @@ Mandatory = YES|NO|`<default value>`
 |Query|String|"default"|SQL statement to run.|
 |Parameters|Hashtable||Parameters required by the query. Key matches the parameter name, value is the value of the parameter.|
 |CommandTimeout|Integer|-1|The timeout, in seconds, for this SQL statement, defaults (-1) to the command timeout for the SqlConnection.|
-|||||
 
 ## Examples
 ```powershell

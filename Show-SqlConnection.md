@@ -11,4 +11,3 @@ Group = ParameterSetName; Mandatory = YES|NO|`<default value>`
 |---|---|---|---|---|
 |ConnectionName|String|"default"|single|User defined name for the connection|
 |All|Switch||all|Returns a list of names for all active SqlConnections.|
-||||||

@@ -39,4 +39,3 @@ Group = ParameterSetName; Mandatory = YES|NO|`<default value>`
 |AzureAD|Switch|NO|cred|Use this when connecting to an Azure SQL Database and you are using Azure AD credentials.  You can specify the credentials either by using the UserName/Password parameters or by passing in a credential object to the Credential parameter.|
 |ConnectionString|string|YES|conn|Specifies a provider specific connectionstring to be used.|
 |Credential|PSCredential|NO|conn|Credential object containing the SQL user/pass.|
-||||||

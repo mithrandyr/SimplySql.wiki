@@ -32,4 +32,3 @@ Group = ParameterSetName; Mandatory = YES|NO|`<default value>`
 |BatchSize|Integer|500||How many inserts are batched together at one time.|
 |BatchTimeout|Integer|-1||How long, in seconds, that each batch can take. Defaults (-1) to the command timeout for the source connection.|
 |Notify|Switch|||If present, as each batch completes a progress notification will be generated with the total number of rows inserted so far.|
-||||||

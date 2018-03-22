@@ -12,4 +12,3 @@ Mandatory = YES|NO|`<default value>`
 |ConnectionName|String|"default"|User defined name for the connection|
 |Database|String||Name of the database to connect to.|
 |CommandTimeout|Integer|-1|Command timeout in seconds, only changed if greater than 0.|
-|||||

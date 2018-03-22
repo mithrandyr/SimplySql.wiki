@@ -11,4 +11,3 @@ Group = ParameterSetName; Mandatory = YES|NO|`<default value>`
 |---|---|---|---|---|
 |ConnectionName|String|"default"|single|User defined name for the connection to test for.|
 |All|Switch||all|Returns true if there are any connections, otherwise false.|
-||||||

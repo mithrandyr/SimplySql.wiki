@@ -29,4 +29,3 @@ Group = ParameterSetName; Mandatory = YES|NO|`<default value>`
 |Password|String|YES|default|Password for the user.|
 |MaxAutoPrepare|Switch|NO|default|The maximum number SQL statements that can be automatically prepared at any given point. Beyond this number the least-recently-used statement will be recycled. Zero disables automatic preparation.|
 |ConnectionString|string|YES|conn|Specifies a provider specific connectionstring to be used.|
-||||||
