@@ -6,25 +6,25 @@ Introduction
 
 Provider Reference
 -----------------
+* [MySql](Open-MySqlConnection)
+* [Oracle](Open-OracleConnection)
+* [PostGreSql](Open-PostGreConnection)
 * [SQL Server](Open-SqlConnection)
 * [SQLite](Open-SQLiteConnection)
-* [Oracle](Open-OracleConnection)
-* [MySql](Open-MySqlConnection)
-* [PostGreSql](Open-PostGreConnection)
 
 Command Reference
 -----------------
 * [Clear-SqlMessage](Clear-SqlMessage)
+* [Close-SqlConnection](Close-SqlConnection)
 * [Complete-SqlTransaction](Complete-SqlTransaction)
+* [Get-SqlConnection](Get-SqlConnection)
 * [Get-SqlMessage](Get-SqlMessage)
 * [Invoke-SqlBulkCopy](Invoke-SqlBulkCopy)
 * [Invoke-SqlQuery](Invoke-SqlQuery)
 * [Invoke-SqlScalar](Invoke-SqlScalar)
 * [Invoke-SqlUpdate](Invoke-SqlUpdate)
 * [Set-SqlConnection](Set-SqlConnection)
+* [Show-SqlConnection](Show-SqlConnection)
 * [Start-SqlTransaction](Start-SqlTransaction)
 * [Test-SqlConnection](Test-SqlConnection)
 * [Undo-SqlTransaction](Undo-SqlTransaction)
-* [Close-SqlConnection](Close-SqlConnection)
-* [Get-SqlConnection](Get-SqlConnection)
-* [Show-SqlConnection](Show-SqlConnection)
