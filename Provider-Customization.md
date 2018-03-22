@@ -9,7 +9,7 @@ The config file, at the most basic, must create a function to instantiate a conn
 The "Open-<Provider>Connection" function must include the following parameter: ConnectionName (with a default of "default").  It is also suggested to include a "CommandTimeout" (default 30) parameter and a "ConnectionString" parameter.
 
 ### The basic pattern of the function
-* Check to see if the ConnectionName already exists in the $Script:Connections hashtable, and if so, close that connection (via Close-SqlConnection).
+* Check to see if the ConnectionName already exists in the $Script:Connections hashtable, and if so, close that connection (via [Close-SqlConnection](Close-SqlConnection)).
         
 * Create a new connection object of the appropriate type and attempt to open it.
         
