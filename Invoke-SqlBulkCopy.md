@@ -24,7 +24,7 @@ Group = ParameterSetName; Mandatory = YES|NO|`<default value>`
 |SourceConnectionName|String|"default"||User defined name for connection where data will be queried from.|
 |DestinationConnectionName|String|"default"||User defined name for connection where data will be inserted to.|
 |SourceTable|String|YES|table|The name of the table in the source connection.|
-|SourceQuery|String[]||YES|query|The query to determine the source data, instead of specifying a table.|
+|SourceQuery|String[]|YES|query|The query to determine the source data, instead of specifying a table.|
 |SourceParameters|Hashtable|NO|query|Parameters needed for the source query.|
 |DestinationTable|String|NO|query|The name of the table to write to in the destination connection.  If not specified, will be taken from SourceTable parameter.|
 |DestinationTable|String|YES|table|The name of the table to write to in the destination connection.  If not specified, will be taken from SourceTable parameter.||
