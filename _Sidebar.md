@@ -10,7 +10,7 @@ Provider Reference
 * [[SQLite|Open-SQLiteConnection]]
 * [[Oracle|Open-OracleConnection]]
 * [[MySql|Open-MySqlConnection]]
-* [PostGreSql|Open-PostGreConnection]
+* [PostGreSql](Open-PostGreConnection)
 
 Command Reference
 -----------------
