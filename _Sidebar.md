@@ -4,4 +4,3 @@ Introduction
 
 Command Reference
 -----------------
-* [[Get-SqlProviderHelp|GetSqlProviderHelp]]
