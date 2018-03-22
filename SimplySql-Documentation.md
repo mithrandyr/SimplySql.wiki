@@ -7,12 +7,12 @@ SimplySql is a module that provides an intuitive set of cmdlets for talking to d
 The basic pattern is to connect to a database, invoke one or more sql statements and then close your database connection. This module provides cmdlets that map to this basic pattern.
 
 ## Overview
-* [[Get-SqlProviderHelp|GetSqlProviderHelp]]
-  * This cmdlet provides information about each of the implemented providers.  Specifically, it providers details on the dynamic parameters that the provider adds to Open-SqlConnection.
-
-* Open/Close/Show/Test -SqlConnection
-  * These cmdlets (Open/Close) enable you to connect to databases in straightforward terms without worrying about differences between database vendors.
-  * Show/Test cmdlets allow you to see what connections are currently active in your powershell session and see specific details about those connections.
+* Open- Sql/SQLite/Oracle/PostGre Connection
+  * These are provider specific cmdlets to open a connection.  They are the only provider specific cmdlets in the entire module, everything else is provider agnostic.
+* Get/Close/Show/Test -SqlConnection
+  * These are generic commands that allow you to interact with your connections irrespective of the connection's backing provider.
+  * Get cmdlet will retrieve the underlying provider connection object which you can then use.
+  * Show/Test cmdlets allow you to see what connections are currently active in your powershell session and see specific details about those connections, use the -all switch on Show to see all available connections.
 
 * Invoke-SqlScalar/SqlQuery/SqlUpdate
   * These cmdlets allow you to execute sql statements against the database connections that you have opened.  Any type of statement can be used with any cmdlet, but the output is tailored to specific types of activity.
