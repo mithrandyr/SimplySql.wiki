@@ -2,7 +2,7 @@ Introduction
 ------------
 * [[SimplySql Overview|Home]]
 * [[Provider Customization|Provider-Customization]]
-* [[Basic Examples|Examples]]
+* [[Examples|Examples]]
 
 Provider Reference
 -----------------
@@ -10,7 +10,7 @@ Provider Reference
 * [[SQLite|Open-SQLiteConnection]]
 * [[Oracle|Open-OracleConnection]]
 * [[MySql|Open-MySqlConnection]]
-* [[PostGreSql|Open-PostGreConnection]]
+* [PostGreSql|Open-PostGreConnection]
 
 Command Reference
 -----------------

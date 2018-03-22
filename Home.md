@@ -12,9 +12,9 @@ You can also extend SimplySql by adding your own providers: [[Provider Customiza
 
 ## Overview
 * Open/Close/Show/Test/Set/Get -SqlConnection
-  * These cmdlets (Open/Close) enable you to connect to databases in straightforward terms without worrying about differences between database vendors.  There is a specific "Open-*" cmdlet for each provider. (Open-SqlConnection, -SQLiteConnection, Open-OracleConnection, Open-PostGreConnection, Open-MySqlConnection).
+  * These cmdlets (Open/Close) enable you to connect to databases in straightforward terms without worrying about differences between database vendors.  There is a specific "Open-*" cmdlet for each provider. ([Open-SqlConnection], [Open-SQLiteConnection], [Open-OracleConnection], [Open-PostGreConnection], [Open-MySqlConnection]).
 
-  * Show/Test cmdlets allow you to see what connections are currently active in your powershell session and see specific details about those connections.
+  * [[Show|Show-SqlConnection]]/Test cmdlets allow you to see what connections are currently active in your powershell session and see specific details about those connections.
 
   * Set cmdlet allows you to change the default commandTimeout and the database/catalog in use (if the provider supports it).
 
