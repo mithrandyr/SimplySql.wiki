@@ -15,7 +15,8 @@ Mandatory = YES|NO|`<default value>`
 |Query|String|"default"|SQL statement to run.|
 |Parameters|Hashtable||Parameters required by the query. Key matches the parameter name, value is the value of the parameter.|
 |CommandTimeout|Integer|-1|The timeout, in seconds, for this SQL statement, defaults (-1) to the command timeout for the SqlConnection.|
-|Stream|Switch||Uses a datareader to stream PSObject representing the results of the query to the pipeline, results will appear as soon as the connection begins returning data.  Only returns the first resultset if there are multiples.|
+|Stream|Switch||Uses a datareader to stream PSObject representing the results of the query to the pipeline, results will appear as soon as the connection begins returning data.  Only returns the first resultset if there are multiples.  If combined with -AsDataTable, -AsDataTable will be ignored.|
+|AsDataTable|Switch||Forces the return objects to be one or more datatables.  If combined with -Stream, -AsDataTable will be ignored.|
 
 ## Examples
 ```powershell
