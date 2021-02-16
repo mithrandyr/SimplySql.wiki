@@ -4,8 +4,8 @@ Gets the underlying transaction object.
 ## Description
 Gets the underlying transaction object for the current connection or for the connection name specified.
 
-## Parameter ConnectionName
-User Defined name for the SqlConnection.
+## Parameters
+Mandatory = YES|NO|`<default value>`
 
 |Name|Type|Mandatory|Description|
 |---|---|---|---|
