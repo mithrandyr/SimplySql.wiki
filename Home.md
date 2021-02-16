@@ -39,9 +39,11 @@ You can also extend SimplySql by adding your own providers: [Provider Customizat
 * [Invoke-SqlBulkCopy](Invoke-SqlBulkCopy)
   * This is intended to make moving data from one connection to another connection (even cross vendor) simple.  This is highly optimized for destination connections that are SQL Server or SQLite.
   
-  * Custom optmizations are used for Oracle, PostGre, and MySql.  Unfortunately neither ODP.net, Npgsql, or MySQL.Data have a managed bulkcopy class to leverage that supports a generic DataReader as its source.  So for these implementations we are using provider specific implementations of batching up inserts.
+  * Custom optimizations are used for Oracle, PostGre, and MySql.  Unfortunately neither ODP.net, Npgsql, or MySQL.Data have a managed bulkcopy class to leverage that supports a generic DataReader as its source.  So for these implementations we are using provider specific implementations of batching up inserts.
 
-* [Start](Start-SqlTransaction)/[Complete](Complete-SqlTransaction)/[Undo](Undo-SqlTransaction) -SqlTransaction
+* [Start](Start-SqlTransaction)/[Complete](Complete-SqlTransaction)/[Undo](Undo-SqlTransaction)/[Get](Get-SqlTransaction) -SqlTransaction
   * These cmdlets provide a simple way to wrap Invoke-Sql* (except for SqlBulkCopy) into a transaction and then either commit or rollback.
   
   * [Complete-SqlTransaction](Complete-SqlTransaction) maps to COMMIT and [Undo-SqlTransaction](Undo-SqlTransaction) maps to ROLLBACK.
+
+  * [Get](Get-SqlTransaction) cmdlet returns the underlying transaction object for a connection.
