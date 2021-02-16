@@ -19,6 +19,7 @@ Command Reference
 * [Complete-SqlTransaction](Complete-SqlTransaction)
 * [Get-SqlConnection](Get-SqlConnection)
 * [Get-SqlMessage](Get-SqlMessage)
+* [Get-SqlTransaction](Get-SqlTransaction)
 * [Invoke-SqlBulkCopy](Invoke-SqlBulkCopy)
 * [Invoke-SqlQuery](Invoke-SqlQuery)
 * [Invoke-SqlScalar](Invoke-SqlScalar)
