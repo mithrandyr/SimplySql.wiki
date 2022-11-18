@@ -2,6 +2,8 @@ SimplySql - Talking to relational databases the PowerShell way.
 **Simple commands... Powerful opportunities.**  
 
 Supporting MSSQL, Oracle, MySql, SQLite, PostGreSql.
+## Announcing: 2.0 coming soon!
+2.0 is actively being worked on (as of November 2022).  The module will have full support for PS 5.1 and PS7+ (it will be based on .NET Standard 2.0).  Variously QoL improvements are coming along with it.
 
 ## Introduction
 SimplySql is a module that provides an intuitive set of cmdlets for talking to databases that abstracts the vendor specifics, allowing you to focus on getting work done.
