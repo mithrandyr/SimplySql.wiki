@@ -28,3 +28,24 @@ Group = ParameterSetName; Mandatory = YES|NO|`<default value>`
 |UserName|String|YES|default|User to authenticate as.|
 |Password|String|YES|default|Password for the user.|
 |ConnectionString|string|YES|conn|Specifies a provider specific connectionstring to be used.|
+
+## Examples
+### Using Credential Parameter
+```powershell
+  Open-MySqlConnection -server '127.0.0.1' -connectionname 'localhost' -database 'DBname' -Credential myuser
+  $testconnection = Test-SqlConnection -ConnectionName 'localhost'
+  $date = Get-Date
+
+  if ($testconnection) {
+      $InsertQuery = "INSERT INTO divisions (label, value, created_at) VALUES (@label, @value, @created_at)"
+
+      [int]$recordsInserted = 0
+      Import-CSV -Path ".\tables\divisions.csv" |
+      ForEach-Object {
+          $recordsInserted += Invoke-SqlUpdate -connectionname 'localhost' -Query $InsertQuery -Parameters @{label = $_.label; value = $_.value; created_at = $date; }
+      }
+      Write-Host "Insert $recordsInserted"
+  
+      Close-SqlConnection -connectionname 'localhost'
+  }
+```
