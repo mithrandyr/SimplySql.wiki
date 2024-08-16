@@ -2,50 +2,67 @@ SimplySql - Talking to relational databases the PowerShell way.
 **Simple commands... Powerful opportunities.**  
 
 Supporting MSSQL, Oracle, MySql, SQLite, PostGreSql.
-## Announcing: 2.0 coming soon!
-2.0 is actively being worked on (as of November 2022).  The module will have full support for PS 5.1 and PS7+ (it will be based on .NET Standard 2.0).  Variously QoL improvements are coming along with it.
 
 ## Introduction
 SimplySql is a module that provides an intuitive set of cmdlets for talking to databases that abstracts the vendor specifics, allowing you to focus on getting work done.
 
 The basic pattern is to connect to a database, execute one or more sql statements and then close your database connection.  This module provides cmdlets that map to this basic pattern.
 
-You can also extend SimplySql by adding your own providers: [Provider Customization](Provider-Customization)
+## Notes on using multiple connections
+* Multiple connections can be opened simultaneously -- specify `-ConnectionName` as unique for each `Open-*SQLConnection` and then use the `-ConnectionName` on the other cmdlets to make the cmdlet execute against that particular connection.
+```powershell
+#Open two SQLite Connections
+Open-SQLiteConnection
+Open-SQLiteConnection -cn b #-cn is the alias for -ConnectionName
+
+#create table in 1st connection and add 10 rows
+Invoke-SqlUpdate "CREATE TABLE tmp(val integer)"
+1..10 | ForEach-Object { Invoke-SqlUpdate "INSERT INTO tmp VALUES (@v)" -Parameters @{v = $_}}
+
+#Query from  the first connection
+Invoke-SqlQuery "SELECT * FROM tmp"
+Invoke-SqlQuery "SELECT * FROM tmp" -ConnectionName default #this will work too, because "default" is the name given to connections without a name
+
+#query from 2nd connection, it will fail, because the table does not exit
+Invoke-SqlQuery "SELECT * FROM tmp" -ConnectionName b
+
+#Close both connections
+Close-SqlConnection #closing the "default"
+Close-SqlConnection b
+```
 
 ## Overview
-* Open/[Close](Close-SqlConnection)/[Show](Show-SqlConnection)/[Test](Test-SqlConnection)/[Set](Set-SqlConnection)/[Get](Get-SqlConnection) -SqlConnection
-  * These cmdlets (Open/Close) enable you to connect to databases in straightforward terms without worrying about differences between database vendors.  There is a specific "Open-*" cmdlet for each provider. ([Sql Server](Open-SqlConnection), [SQLite](Open-SQLiteConnection), [Oracle](Open-OracleConnection), [PostGreSql](Open-PostGreConnection), [MySql](Open-MySqlConnection)).
+* Open/[Close](../blob/master/Docs/Close-SqlConnection.md)/[Show](../blob/master/Docs/Show-SqlConnection.md)/[Test](../blob/master/Docs/Test-SqlConnection.md)/[Set](../blob/master/Docs/Set-SqlConnection.md)/[Get](../blob/master/Docs/Get-SqlConnection.md) -SqlConnection
+  * These cmdlets (Open/Close) enable you to connect to databases in straightforward terms without worrying about differences between database vendors.  There is a specific "Open-*" cmdlet for each provider. ([Sql Server](../blob/master/Docs/Open-SqlConnection.md), [SQLite](../blob/master/Docs/Open-SQLiteConnection.md), [Oracle](../blob/master/Docs/Open-OracleConnection.md), [PostGreSql](../blob/master/Docs/Open-PostGreConnection.md), [MySql](../blob/master/Docs/Open-MySqlConnection.md)).
 
-  * [Show](Show-SqlConnection)/[Test](Test-SqlConnection) cmdlets allow you to see what connections are currently active in your powershell session and see specific details about those connections.
+  * [Show](../blob/master/Docs/Show-SqlConnection.md)/[Test](../blob/master/Docs/Test-SqlConnection.md) cmdlets allow you to see what connections are currently active in your powershell session and see specific details about those connections.
 
-  * [Set](Set-SqlConnection) cmdlet allows you to change the default commandTimeout and the database/catalog in use (if the provider supports it).
+  * [Set](../blob/master/Docs/Set-SqlConnection.md) cmdlet allows you to change the default commandTimeout and the database/catalog in use (if the provider supports it).
 
-  * [Get](Get-SqlConnection) cmdlet returns the underlying connection object itself.
+  * [Get](../blob/master/Docs/Get-SqlConnection.md) cmdlet returns the underlying connection object itself.
 
-* Invoke-[SqlScalar](Invoke-SqlScalar)/[SqlQuery](Invoke-SqlQuery)/[SqlUpdate](Invoke-SqlUpdate)
+* Invoke-[SqlScalar](../blob/master/Docs/Invoke-SqlScalar.md)/[SqlQuery](../blob/master/Docs/Invoke-SqlQuery.md)/[SqlUpdate](../blob/master/Docs/Invoke-SqlUpdate.md)
   * These cmdlets allow you to execute sql statements against the database connections that you have opened.  Any type of statement can be used with any cmdlet, but the output is tailored to specific types of activity.
   
-  * -[SqlScalar](Invoke-SqlSalar) is great for returning a single value.
+  * -[SqlScalar](../blob/master/Docs/Invoke-SqlSalar.md) is great for returning a single value.
   
-  * -[SqlQuery](Invoke-SqlQuery) is used for returning one or more result sets (output is DataRow for single resultset and Table for multiple resultsets).  You can use the switch -Stream to return PSObject instead of DataRow.
+  * -[SqlQuery](../blob/master/Docs/Invoke-SqlQuery.md) is used for returning one or more result sets (output is DataRow for single resultset and Table for multiple resultsets.md).  You can use the switch -Stream to return PSObject instead of DataRow.
   
-  * -[SqlUpdate](Invoke-SqlUpdate) is used for making modifications (insert, update, delete, etc) and its output is the number of rows effected.
+  * -[SqlUpdate](../blob/master/Docs/Invoke-SqlUpdate.md) is used for making modifications (insert, update, delete, etc) and its output is the number of rows effected.
   
-* [Get](Get-SqlMessage)/[Clear](Clear-SqlMessage) -SqlMessage
-  * These cmdlets provider access to informational messages, if the provider supports them.  The messages are timestamped to when they were received by calling command (and not necessarily when they were generated on the server since many implementations are Asynchronous.)
+* [Get](../blob/master/Docs/Get-SqlMessage.md)/[Clear](../blob/master/Docs/Clear-SqlMessage.md) -SqlMessage
+  * These cmdlets provider access to informational messages, if the provider supports them.  The messages are timestamped to when they were received by calling command (and not necessarily when they were generated on the server since many implementations are Asynchronous).
   
-  * [Get](Get-SqlMessage) will return the messages generated by Invoke-SqlScalar/SqlQuery/SqlUpdate cmdlets.  Messages are consumed as they are read.
+  * [Get](../blob/master/Docs/Get-SqlMessage.md) will return the messages generated by Invoke-SqlScalar/SqlQuery/SqlUpdate cmdlets.  Messages are consumed as they are read.
   
-  * [Clear](Clear-SqlMessage) will remove all remaining unread messages.
+  * [Clear](../blob/master/Docs/Clear-SqlMessage.md) will remove all remaining unread messages.
   
-* [Invoke-SqlBulkCopy](Invoke-SqlBulkCopy)
-  * This is intended to make moving data from one connection to another connection (even cross vendor) simple.  This is highly optimized for destination connections that are SQL Server or SQLite.
-  
-  * Custom optimizations are used for Oracle, PostGre, and MySql.  Unfortunately neither ODP.net, Npgsql, or MySQL.Data have a managed bulkcopy class to leverage that supports a generic DataReader as its source.  So for these implementations we are using provider specific implementations of batching up inserts.
+* [Invoke-SqlBulkCopy](../blob/master/Docs/Invoke-SqlBulkCopy.md)
+  * This is intended to make moving data from one connection to another connection (even cross vendor) simple.  This is highly optimized for destination connections that are SQL Server, MySql, Oracle & Postgre.  SQLite is also optimized through automatic transaction.
 
-* [Start](Start-SqlTransaction)/[Complete](Complete-SqlTransaction)/[Undo](Undo-SqlTransaction)/[Get](Get-SqlTransaction) -SqlTransaction
+* [Start](../blob/master/Docs/Start-SqlTransaction.md)/[Complete](../blob/master/Docs/Complete-SqlTransaction.md)/[Undo](../blob/master/Docs/Undo-SqlTransaction.md)/[Get](../blob/master/Docs/Get-SqlTransaction.md) -SqlTransaction
   * These cmdlets provide a simple way to wrap Invoke-Sql* (except for SqlBulkCopy) into a transaction and then either commit or rollback.
   
-  * [Complete-SqlTransaction](Complete-SqlTransaction) maps to COMMIT and [Undo-SqlTransaction](Undo-SqlTransaction) maps to ROLLBACK.
+  * [Complete-SqlTransaction](../blob/master/Docs/Complete-SqlTransaction.md) maps to COMMIT and [Undo-SqlTransaction](../blob/master/Docs/Undo-SqlTransaction.md) maps to ROLLBACK.
 
-  * [Get](Get-SqlTransaction) cmdlet returns the underlying transaction object for a connection.
+  * [Get](../blob/master/Docs/Get-SqlTransaction.md) cmdlet returns the underlying transaction object for a connection.
